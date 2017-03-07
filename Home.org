@@ -46,28 +46,39 @@ bool is_pretty( int n )
         return true;
 
     //checking for each factor
+
     if( (n%2 ==0 && is_pretty(n/2)) ||
         (n%3 ==0 && is_pretty(n/3)) ||
         (n%5 ==0 && is_pretty(n/5)) )
     {
+
         return true;
+
     }
 
     return false;
+
 }
 
 int nth_pretty( int n )
 {
+
     if( n == 1  )
+
         return 1;
 
     int j = 1;
+
     int i = 2;
+
     for(; j < n; ++i)
     {
+
 	//checking each number i, and count qualified numbers
+
         if( is_pretty(i))
         {
+
             ++j;
         }
     }
@@ -77,15 +88,17 @@ int nth_pretty( int n )
 int main()
 {
     //verifying 18th number valued 30
+
     int  n = 18;
 
     int r = nth_pretty( n );
+
     std::cout << (r == 30? " OK " : " OOPS " ) << std::endl;
+
 }
 
 
-The second is DP programming. The time complexity for verify a number is constant, but its space complexity is linear logarithm and
-time complexity is linear logarithm. 
+The second is DP programming. The time complexity for verify a number is constant, but its space complexity is linear logarithm and time complexity is linear logarithm. 
 
 #include <iostream>
 
@@ -95,48 +108,71 @@ bool aux[MAX_NUM];
 
 void init_aux()
 {
+
     for(int i = 0; i<6; ++i)
     {
+
         aux[i] = true;
     }
 }
 
 bool is_pretty( int n )
 {
+
     if(n < 6)
+
         return aux[n];
 
     //for each number i, lookup its previous value with one factor less
+
     aux[n] = (n%2 ==0 && aux[n/2]) || (n%3 ==0 && aux[n/3]) || (n%5 ==0 && aux[n/5]);
+
     return aux[n];
+
 }
 
 int nth_pretty( int n )
 {
+
     if(n < 6)
+
         return n;
+
     init_aux();
 
     int j = 6;
+
     int i = 6;
+
     for(; j <= n; ++i)
     {
+
 	//checking each number and count
+
         if( is_pretty(i))
         {
+
             ++j;
+
         }
+
     }
+
     return --i;
+
 }
 
 int main()
 {
+
     //verifying 18th number valued 30
+
     int  n = 18;
 
     int r = nth_pretty( n );
+
     std::cout << (r == 30 ? " OK " : " OOPS " ) << std::endl;
+
 }
 
   
