@@ -1,0 +1,141 @@
+
+Find nth number factored only by 2, 3, 5
+
+Factored numbers are numbers only composed by those factor numbers.
+Consider a series in ascending order that only consists of numbers that can be factored by any combination
+of 2, 3 and 5. e.g. 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15....
+For example the numbers 7 (prime), 13 (prime) or 14 (2*7, 7 is not a valid factor), are not in the above
+series. They are not factorable by 2, 3, 5.
+The number 1 is included by definition.
+For example, the number in position 18 would be 30:
+1. 1
+2. 2
+3. 3
+4. 4 = 2*2
+5. 5
+6. 6 = 2*3
+7. 8 = 2*2*2
+8. 9 = 3*3
+9. 10=2*5
+10. 12=2*2*3
+11. 15=3*5
+12. 16=2*2*2*2
+13. 18=2*3*3
+14. 20=2*2*5
+15. 24=2*2*2*3
+16. 25=5*5
+17. 27=3*3*3
+18. 30=2*3*5
+
+There are serveral way to implement it. The brute force way is checking each factor and remove its component.
+Here intoduces two ways. 
+The first is recursive way. Its time complexity for verifying a number is logarithm but space 
+complexity is O(1). The whole algorithm time complexity is linear algorithm.
+
+For each qualified number n, if it is dividible by k, then n/k must be a qualified number
+
+C++ code:
+
+#include <iostream>
+
+bool is_pretty( int n )
+{
+    if(n < 6)
+        return true;
+    //checking for each factor
+    if( (n%2 ==0 && is_pretty(n/2)) ||
+        (n%3 ==0 && is_pretty(n/3)) ||
+        (n%5 ==0 && is_pretty(n/5)) )
+    {
+        return true;
+    }
+
+    return false;
+}
+
+int nth_pretty( int n )
+{
+    if( n == 1  )
+        return 1;
+
+    int j = 1;
+    int i = 2;
+    for(; j < n; ++i)
+    {
+	//checking each number i, and count qualified numbers
+        if( is_pretty(i))
+        {
+            ++j;
+        }
+    }
+    return --i;
+}
+
+int main()
+{
+    //verifying 18th number valued 30
+    int  n = 18;
+
+    int r = nth_pretty( n );
+    std::cout << (r == 30? " OK " : " OOPS " ) << std::endl;
+}
+
+
+The second is DP programming. The time complexity for verify a number is constant, but its space complexity is linear logarithm and
+time complexity is linear logarithm. 
+
+#include <iostream>
+
+#define MAX_NUM 10000000
+
+bool aux[MAX_NUM];
+
+void init_aux()
+{
+    for(int i = 0; i<6; ++i)
+    {
+        aux[i] = true;
+    }
+}
+
+bool is_pretty( int n )
+{
+    if(n < 6)
+        return aux[n];
+
+    //for each number i, lookup its previous value with one factor less
+    aux[n] = (n%2 ==0 && aux[n/2]) || (n%3 ==0 && aux[n/3]) || (n%5 ==0 && aux[n/5]);
+    return aux[n];
+}
+
+int nth_pretty( int n )
+{
+    if(n < 6)
+        return n;
+    init_aux();
+
+    int j = 6;
+    int i = 6;
+    for(; j <= n; ++i)
+    {
+	//checking each number and count
+        if( is_pretty(i))
+        {
+            ++j;
+        }
+    }
+    return --i;
+}
+
+int main()
+{
+    //verifying 18th number valued 30
+    int  n = 18;
+
+    int r = nth_pretty( n );
+    std::cout << (r == 30 ? " OK " : " OOPS " ) << std::endl;
+}
+
+  
+                
+
