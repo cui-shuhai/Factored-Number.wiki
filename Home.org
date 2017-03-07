@@ -27,12 +27,12 @@ For example, the number in position 18 would be 30:
 17. 27=3*3*3
 18. 30=2*3*5
 
-There are serveral way to implement it. The brute force way is checking each factor and remove its component.
-Here intoduces two ways. 
+There are several way to implement it. The brute force way is checking each factor and remove its component.
+Here introduces two ways. 
 The first is recursive way. Its time complexity for verifying a number is logarithm but space 
 complexity is O(1). The whole algorithm time complexity is linear algorithm.
 
-For each qualified number n, if it is dividible by k, then n/k must be a qualified number
+For each qualified number n, if it is dividable by k, then n/k must be a qualified number
 
 C++ code:
 
