@@ -40,8 +40,11 @@ C++ code:
 
 bool is_pretty( int n )
 {
+
     if(n < 6)
+
         return true;
+
     //checking for each factor
     if( (n%2 ==0 && is_pretty(n/2)) ||
         (n%3 ==0 && is_pretty(n/3)) ||
